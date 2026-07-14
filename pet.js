@@ -49,6 +49,11 @@ app.post("/add-pet", async (req, res) => {
     res.json({ "status": "success" })
 })
 
+app.post("/view-pets", async (req, res) => {
+
+    const pets = await Pet.find()
+    res.json(pets)
+})
 
 app.listen(3000, () => {
 
