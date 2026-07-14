@@ -37,3 +37,20 @@ const Pet = mongoose.model("pets", new mongoose.Schema(
         kennelNumber: String
     }
 ))
+
+app.get("/test", (req, res) => {
+
+    res.send("hello world")
+})
+
+app.post("/add-pet", async (req, res) => {
+
+    await Pet.create(req.body)
+    res.json({ "status": "success" })
+})
+
+
+app.listen(3000, () => {
+
+    console.log("server started")
+})
